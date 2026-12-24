@@ -165,3 +165,55 @@ h1, h2 { font-weight: 700; letter-spacing: -0.01em; } /* classic serif headings,
 @media (max-width: 420px) { .logo span { letter-spacing: 0.08em; font-size: 0.6rem; white-space: nowrap; } .site-header .btn { padding: 10px 14px; font-size: 0.85rem; } } /* fit the shop name and the call button side by side on small phones */
 .hero-img { object-position: 15% center; } /* slide the pizza right so the headline sits more on the dark board than the bright cheese */
 .hero-shade { background: linear-gradient(90deg, rgba(30, 26, 22, 0.94) 0%, rgba(30, 26, 22, 0.75) 50%, rgba(30, 26, 22, 0.1) 80%), linear-gradient(0deg, rgba(30, 26, 22, 0.95) 0%, rgba(30, 26, 22, 0) 55%); } /* a deeper shade behind the text, since the white mozzarella is bright */
+
+/* ===== Ivana's own look: the lid of a neighborhood pizza box ===== */
+.ivanas { --box: #FAFAF6; --tomato: #C8281E; --tomato-deep: #8E1A13; --basil: #2F6B3A; --ember: #E26A2C; --slab: 'Alfa Slab One', 'Libre Baskerville', serif; background: var(--box); } /* white cardboard, tomato red ink, basil, wood-fire ember */
+.ivanas .site-header, .ivanas .visit { background-color: var(--tomato-deep); } /* deep tomato bands */
+.ivanas .flag-stripe { height: 8px; background: linear-gradient(90deg, var(--basil) 0 33%, var(--box) 33% 67%, var(--tomato) 67% 100%); } /* basil, white and tomato, like the flag on the box */
+.ivanas h1, .ivanas h2 { font-family: var(--slab); font-weight: 400; letter-spacing: 0; } /* chunky slab lettering, like a pizzeria sign */
+.ivanas .hero h1 { font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; } /* big headline */
+.ivanas h2 { color: var(--tomato); } /* headings printed in red ink */
+.ivanas .visit h2 { color: #fff; } /* white on the tomato band */
+.ivanas .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--basil); } /* plain basil label */
+.ivanas .eyebrow-light { color: #FFD9C9; } /* pale label on the red band */
+.ivanas .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--basil); } /* plain labels on the fact cards */
+
+/* The menu is printed on the box lid: white card, one red ink, a folded edge and a round stamp */
+.ivanas .prices { background-color: #EDE7DC; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 6px); color: var(--ink); } /* kraft cardboard with a faint corrugated grain */
+.ivanas .prices-text { position: relative; padding: 44px 40px; background: var(--box); border: 3px solid var(--tomato); outline: 1.5px solid var(--tomato); outline-offset: -12px; box-shadow: 0 2px 0 #D8D0C2, 0 18px 40px rgba(60, 40, 20, 0.18); } /* box lid with a printed double red border */
+.ivanas .prices h2 { color: var(--tomato); } /* red ink heading on the lid */
+.ivanas .prices .eyebrow-light { color: var(--basil); } /* basil label on the lid */
+.ivanas .price-list li { border-bottom: 2px dotted var(--tomato); } /* dotted red rule, like cheap one-color printing */
+.ivanas .price-list .name { font-family: var(--slab); font-weight: 400; font-size: 1.35rem; color: var(--tomato); } /* dish names in red slab */
+.ivanas .svc-desc { color: #5A4A44; } /* dark brown description */
+.ivanas .price-note { color: #5A4A44; } /* note on the lid */
+.box-seal { position: absolute; top: -34px; right: -26px; margin: 0; width: 108px; height: 108px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--ember); color: #fff; font-family: var(--slab); font-size: 1rem; line-height: 1; transform: rotate(10deg); box-shadow: 0 0 0 4px var(--box), 0 0 0 6px var(--ember); } /* round "wood fired" stamp hanging off the corner */
+.box-seal span { display: block; font-size: 1.6rem; } /* bigger first word */
+.ivanas .cut-img { border-radius: 4px; transform: rotate(-2deg); box-shadow: 0 20px 40px rgba(60, 40, 20, 0.25); } /* the hero photo set down at a slight angle beside the box */
+
+/* Quiet cards, red buttons */
+.ivanas .service-card, .ivanas .fact, .ivanas .steps li, .ivanas .review { border: 1px solid #ECE4D8; background: #fff; box-shadow: none; border-radius: 6px; } /* plain white panels */
+.ivanas .service-card:hover { transform: none; } /* no hover lift */
+.ivanas .btn-primary { background: var(--tomato); box-shadow: none; } /* tomato button, white text passes contrast */
+.ivanas .btn-primary:hover { background: var(--tomato-deep); } /* darker on hover */
+.ivanas .site-header .btn-primary { background: var(--box); color: var(--tomato-deep); } /* white call button on the red header */
+.ivanas .steps li::before { background: var(--basil); } /* basil number disc */
+.ivanas .review::before { color: var(--ember); } /* ember stars */
+.ivanas .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.ivanas .link-row .text-link { margin-top: 0; color: var(--tomato-deep); } /* the row holds the space above */
+.ivanas .hours-table { background: rgba(0, 0, 0, 0.18); } /* hours card a shade darker */
+.ivanas .logo span { color: #FFD9C9; } /* pale line under the name */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .ivanas .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 3px solid var(--tomato); } /* two buttons along the bottom */
+  .ivanas .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: var(--tomato-deep); background: var(--box); } /* white Directions button */
+  .ivanas .action-bar .action-main { background: var(--tomato); color: #fff; } /* red Call button */
+  .ivanas { padding-bottom: 58px; } /* room so the bar never covers the footer */
+  .ivanas .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
+  .ivanas .prices-text { padding: 36px 22px; } /* slimmer lid on phones */
+  .box-seal { width: 84px; height: 84px; top: -28px; right: -6px; font-size: 0.85rem; } /* smaller stamp that stays on screen */
+  .box-seal span { font-size: 1.25rem; } /* smaller first word */
+  .ivanas .cut-img { transform: none; } /* straight photo on phones */
+}
