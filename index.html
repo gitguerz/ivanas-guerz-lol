@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">                                                              <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">                <!-- phone-friendly scaling -->
-  <title>Ivana's Cucina, New Windsor NY (concept by Guerz)</title>                    <!-- tab title -->
-  <meta name="description" content="Wood-fired pizza, chicken parm three ways and homestyle pasta on Windsor Highway, New Windsor. Open Tuesday to Sunday. Call 845-561-8700 to order."> <!-- search snippet -->
+  <title>Ivana's Cucina | Wood-Fired Pizza in New Windsor, NY (concept by Guerz)</title>                    <!-- tab title -->
+  <meta name="description" content="Wood-fired pizza, chicken parm and homestyle pasta at 145 Windsor Hwy, New Windsor, NY. Open Tuesday to Sunday. Call 845-561-8700 to order."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
-  <meta property="og:title" content="Ivana's: turn the pie">                          <!-- link preview title -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet"> <!-- round, warm display face like an old menu; plain body -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Restaurant","name":"Ivana's Cucina","servesCuisine":["Italian","Pizza"],"telephone":"+1-845-561-8700","address":{"@type":"PostalAddress","streetAddress":"145 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4798303,"longitude":-74.0399497},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.5,"reviewCount":103}}
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Ivana's Cucina", "description": "Wood-fired pizza, chicken parm and homestyle pasta at 145 Windsor Hwy, New Windsor, NY. Open Tuesday to Sunday. Call 845-561-8700 to order.", "image": "https://ivanas.guerz.lol/images/og.jpg", "url": "https://ivanas.guerz.lol/","servesCuisine":["Italian","Pizza"],"telephone":"+1-845-561-8700","address":{"@type":"PostalAddress","streetAddress":"145 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4798303,"longitude":-74.0399497},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:00"}]}
   </script>                                                                            <!-- business details for search engines -->
+  <link rel="canonical" href="https://ivanas.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Ivana's Cucina | Wood-Fired Pizza in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Wood-fired pizza, chicken parm and homestyle pasta at 145 Windsor Hwy, New Windsor, NY. Open Tuesday to Sunday. Call 845-561-8700 to order."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://ivanas.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://ivanas.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A pizza in a wood-fired oven"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Ivana's official site. The oven is drawn in code; the photos are stand-ins.</p> <!-- honest banner -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Ivana's official site. The oven is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">Ivana's <span>Cucina</span></a>                    <!-- name -->
@@ -30,14 +38,14 @@
     <a class="btn btn-tomato" href="tel:+18455618700">Call to order</a>               <!-- they take orders by phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: inside the wood-fired oven -->
     <section class="oven" aria-labelledby="hero-title">
-      <canvas id="oven" aria-label="Looking into a wood-fired oven. A pizza sits on the floor with the fire to one side. Drag around the pie to turn it so it cooks evenly."></canvas> <!-- the oven, drawn in code -->
+      <canvas role="img" id="oven" aria-label="Looking into a wood-fired oven. A pizza sits on the floor with the fire to one side. Drag around the pie to turn it so it cooks evenly."></canvas> <!-- the oven, drawn in code -->
       <div class="oven-top">                                                           <!-- words over the dome -->
         <p class="kicker">145 Windsor Highway, New Windsor</p>                          <!-- where -->
         <h1 id="hero-title">Wood-fired. <span>Turn the pie.</span></h1>                <!-- headline and the instruction in one -->
-        <p class="oven-hint" id="oven-hint">The fire's on the left. Grab the pie and drag it around to turn it, so the crust chars even.</p> <!-- what to do -->
+        <p class="oven-hint" id="oven-hint" role="status">The fire's on the left. Grab the pie and drag it around to turn it, so the crust chars even.</p> <!-- what to do -->
       </div>
       <div class="oven-bottom">                                                        <!-- buttons under the pie -->
         <div class="char-meter" aria-hidden="true"><span id="char-fill"></span></div>  <!-- how done the crust is -->
@@ -122,7 +130,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. The oven is drawn in code; hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/oven.js?v=20261225a"></script>                        <!-- the oven -->
+  <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
+  <script type="module" src="js/oven.js?v=20261225c"></script>                        <!-- the oven -->
 </body>
 </html>

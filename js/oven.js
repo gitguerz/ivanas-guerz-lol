@@ -37,8 +37,9 @@ function bake(dt) {                                                  // cook the
   }
   const lo = Math.min(...cook), hi = Math.max(...cook), avg = cook.reduce((a, b) => a + b, 0) / N; // the spread
   fill.style.width = Math.min(100, avg * 100).toFixed(0) + '%';      // the bar
-  if (hi > 1.15 && lo < .6) hint.textContent = "That side's catching. Keep turning.";  // warn them
-  else if (lo > .45 && hi < 1.15) hint.textContent = 'Looking good. Keep it moving.';  // encourage them
+  const tell = msg => { if (hint.textContent !== msg) hint.textContent = msg; }; // only speak when there's something new
+  if (hi > 1.15 && lo < .6) tell("That side's catching. Keep turning.");  // warn them
+  else if (lo > .45 && hi < 1.15) tell('Looking good. Keep it moving.');  // encourage them
   if (lo >= .92) finish(hi);                                         // every section is done
 }
 function finish(hi) {                                                // the pie comes out
@@ -115,12 +116,16 @@ function drawPie() {                                                 // the pizz
   }
   ctx.restore();                                                     // done turning
 }
-let last = performance.now();                                        // for frame timing
+let lastMove = performance.now();                                    // when the visitor last did anything
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }); // any sign of life
+const resting = () => still || performance.now() - lastMove > 4500;  // background motion stops by itself within 5 seconds, or right away with reduced motion
+let last = performance.now(), fireT = 0;                             // for frame timing, and the fire's own clock
 function frame(time) {                                               // one frame
   const dt = Math.min(.05, (time - last) / 1000); last = time;       // seconds since last frame, capped
   if (baking && !done) { rot += spin * dt; bake(dt); }               // turn (if auto) and bake
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);                            // CSS pixels
-  drawOven(time); drawPie();                                         // draw
+  if (!resting()) fireT += dt * 1000;                                // the fire flickers while someone's here
+  drawOven(fireT); drawPie();                                         // draw
   requestAnimationFrame(frame);                                      // next frame
 }
 
@@ -151,10 +156,10 @@ handBtn.addEventListener('click', async () => {                      // "Turn wi
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; baking = baking || !done; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // it's on
+    camOn = true; baking = baking || !done; handBtn.textContent = 'Turn camera off'; // it's on
     hint.textContent = 'Sweep your hand side to side to spin the pie.'; // new instruction
     track(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera, or permission denied
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera, or permission denied
 });
 function track(video) {                                              // read the hand every frame
   if (!camOn) return;                                                // stopped
@@ -166,7 +171,7 @@ function track(video) {                                              // read the
 function stopCam() {                                                 // turn the camera off
   camOn = false; const v = document.getElementById('cam');           // stop tracking
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Turn with my hand'; // back to the start
+  v.srcObject = null; handBtn.textContent = 'Turn with my hand'; // back to the start
 }
 
 // ---------- open now, and today's row ----------
