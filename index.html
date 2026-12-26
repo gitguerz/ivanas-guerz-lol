@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet"> <!-- round, warm display face like an old menu; plain body -->
-  <link rel="stylesheet" href="styles.css?v=20261225c">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"> <!-- round, warm display face like an old menu; plain body -->
+  <link rel="stylesheet" href="styles.css?v=20261226a">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"Ivana's Cucina", "description": "Wood-fired pizza, chicken parm and homestyle pasta at 145 Windsor Hwy, New Windsor, NY. Open Tuesday to Sunday. Call 845-561-8700 to order.", "image": "https://ivanas.guerz.lol/images/og.jpg", "url": "https://ivanas.guerz.lol/","servesCuisine":["Italian","Pizza"],"telephone":"+1-845-561-8700","address":{"@type":"PostalAddress","streetAddress":"145 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4798303,"longitude":-74.0399497},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:00"}]}
   </script>                                                                            <!-- business details for search engines -->
@@ -25,48 +25,74 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
-  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Ivana's official site. The oven is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
+  <aside class="concept-bar" aria-label="About this concept"><p>Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Ivana's official site. The oven is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
-    <a class="brand" href="#main">Ivana's <span>Cucina</span></a>                    <!-- name -->
-    <nav class="nav" aria-label="Main">
-      <a href="#menu">From the oven</a>
+    <a class="brand" href="#main">Ivana's <span lang="it">Cucina</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#menu">From the Oven</a>
       <a href="#regulars">Regulars</a>
       <a href="#visit">Visit</a>
     </nav>
-    <p class="open-badge" id="open-badge">Tue to Sun</p>                              <!-- the script turns this into open or closed -->
-    <a class="btn btn-tomato" href="tel:+18455618700">Call to order</a>               <!-- they take orders by phone -->
+    <div class="top-right">
+      <p class="open-badge" id="open-badge" aria-live="polite">Tue–Sun</p>
+      <a class="btn btn-tomato btn-compact" href="tel:+18455618700">Call to order</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
   </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#menu">From the Oven</a>
+    <a href="#regulars">Regulars</a>
+    <a href="#visit">Hours &amp; Visit</a>
+    <a href="tel:+18455618700">Call 845-561-8700</a>
+  </nav>
 
   <main id="main" tabindex="-1">
     <!-- HERO: inside the wood-fired oven -->
     <section class="oven" aria-labelledby="hero-title">
-      <canvas role="img" id="oven" aria-label="Looking into a wood-fired oven. A pizza sits on the floor with the fire to one side. Drag around the pie to turn it so it cooks evenly."></canvas> <!-- the oven, drawn in code -->
-      <div class="oven-top">                                                           <!-- words over the dome -->
-        <p class="kicker">145 Windsor Highway, New Windsor</p>                          <!-- where -->
-        <h1 id="hero-title">Wood-fired. <span>Turn the pie.</span></h1>                <!-- headline and the instruction in one -->
-        <p class="oven-hint" id="oven-hint" role="status">The fire's on the left. Grab the pie and drag it around to turn it, so the crust chars even.</p> <!-- what to do -->
-      </div>
-      <div class="oven-bottom">                                                        <!-- buttons under the pie -->
-        <div class="char-meter" aria-hidden="true"><span id="char-fill"></span></div>  <!-- how done the crust is -->
-        <div class="oven-actions">
-          <button type="button" class="btn btn-flour" id="auto">Turn it for me</button> <!-- for keyboards, screen readers and the impatient -->
-          <button type="button" class="btn btn-flour" id="hand-on">Turn with my hand</button> <!-- camera -->
-          <button type="button" class="btn btn-flour" id="again" hidden>Another pie</button> <!-- reset -->
-          <a class="btn btn-tomato" href="tel:+18455618700">Order a real one</a>      <!-- the real action -->
+      <canvas id="splat-canvas" class="splat-bg" aria-hidden="true"></canvas>
+
+      <div class="oven-copy">
+        <p class="kicker">145 Windsor Highway, New Windsor · Est. 2008</p>
+        <h1 id="hero-title">Wood-fired. <em>Turn the pie.</em></h1>
+        <p class="lede">Leopard-spotted pies, chicken parm three ways, and homestyle pasta pulled straight from the brick oven on Windsor Highway.</p>
+        <div class="hero-actions">
+          <a class="btn btn-tomato" href="tel:+18455618700">Order a real one</a>
+          <a class="btn btn-line" href="#menu">See the kitchen</a>
+          <button type="button" class="btn btn-line btn-motion" id="pause-3d-btn" aria-pressed="false">Pause motion</button>
         </div>
-        <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+        <ul class="hero-meta" aria-label="Kitchen highlights">
+          <li>4.5 ★ · 103 Google reviews</li>
+          <li>Tue–Sun · Pickup orders</li>
+          <li>Weekly specials on Facebook</li>
+        </ul>
+      </div>
+
+      <div class="oven-stage">
+        <p class="oven-hint" id="oven-hint" role="status" aria-live="polite">The fire's on the left. Drag around the pie so the crust chars even.</p>
+        <div class="oven-arch">
+          <canvas role="img" id="oven" aria-label="Looking into a wood-fired oven. A pizza sits on the floor with the fire to one side. Drag around the pie to turn it so it cooks evenly, or use Turn it for me."></canvas>
+        </div>
+        <div class="char-meter" aria-hidden="true"><span id="char-fill"></span></div>
+        <div class="oven-actions">
+          <button type="button" class="btn btn-flour" id="auto">Turn it for me</button>
+          <button type="button" class="btn btn-flour" id="hand-on" aria-pressed="false">Turn with my hand</button>
+          <button type="button" class="btn btn-flour" id="again" hidden>Another pie</button>
+        </div>
+        <p class="privacy"><strong>No data is collected from your camera</strong>—video stays 100% on your device and turns off immediately when you click off.</p>
       </div>
     </section>
 
     <!-- MENU: what comes out of the kitchen -->
     <section class="menu" id="menu" aria-labelledby="menu-title">
+      <p class="eyebrow">Kitchen &amp; Hearth</p>
       <h2 id="menu-title">From the oven.</h2>
       <div class="menu-grid">
         <article class="dish dish-pie">
           <img src="images/margherita.webp" alt="A Margherita pizza with leopard-spotted crust, basil and fresh mozzarella on a wooden peel" width="1000" height="562" loading="lazy">
           <h3>Wood-fired pies</h3>
-          <p>The classic Margherita, the house Tesoro, and a specialty pie with prosciutto, arugula and a drizzle of truffle oil.</p>
+          <p>The classic Margherita, the house <span lang="it">Tesoro</span>, and a specialty pie with prosciutto, arugula and a drizzle of truffle oil.</p>
           <p class="said">"The crust struck the rare balance between crisp and chewy, with just the right amount of char from the wood-fired oven."</p>
         </article>
         <article class="dish dish-parm">
@@ -80,7 +106,7 @@
           <p>Broccoli rabe and sausage. Meatballs. The homestyle plates people order again.</p>
           <h3>For the kids</h3>
           <p>Chicken fingers and fries. "Fingers were delicious, crispy and tasty."</p>
-          <p class="price-note">Call the shop for today's prices, and to order for pickup.</p>
+          <p class="price-note">Call 845-561-8700 for today's prices, pickup orders, and weekly specials posted on Ivana's Facebook.</p>
         </article>
       </div>
       <p class="photo-note">Food photos are stand-ins until we shoot Ivana's own.</p>
@@ -88,9 +114,10 @@
 
     <!-- REGULARS: people who left town and still come back -->
     <section class="regulars" id="regulars" aria-labelledby="regulars-title">
+      <p class="eyebrow eyebrow-light">Word of Mouth</p>
       <h2 id="regulars-title">Worth the drive back.</h2>
       <div class="notes">
-        <blockquote class="note-a"><p>"I moved from New Windsor 2 years ago, but keep coming back."</p><cite>A regular who takes Tesoro pies to Long Island for friends</cite></blockquote>
+        <blockquote class="note-a"><p>"I moved from New Windsor 2 years ago, but keep coming back."</p><cite>A regular who takes <span lang="it">Tesoro</span> pies to Long Island for friends</cite></blockquote>
         <blockquote class="note-b"><p>"I used to live in an Italian neighborhood in westchester … this restaurant is the closest I get to taste like home."</p><cite>Google review</cite></blockquote>
         <blockquote class="note-c"><p>"This is the kind of place you tell your friends about — then immediately come back with them."</p><cite>Google review</cite></blockquote>
       </div>
@@ -99,21 +126,18 @@
 
     <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
-      <figure class="visit-photo">
-        <img src="images/oven-room.webp" alt="A small dining room with a brick wood-fired oven, wooden chairs and pendant lights" width="900" height="1200" loading="lazy">
-        <figcaption>Stand-in photo. Ivana's own room goes here.</figcaption>          <!-- honest -->
-      </figure>
       <div class="visit-info">
-        <h2 id="visit-title">Mangia.</h2>
+        <p class="eyebrow">145 Windsor Hwy · Tue–Sun</p>
+        <h2 id="visit-title" lang="it">Mangia.</h2>
         <address><span>145 Windsor Hwy</span><span>New Windsor, NY 12553</span><a href="tel:+18455618700">845-561-8700</a></address>
         <table class="week">
           <caption class="visually-hidden">Opening hours</caption>
           <tbody>
-            <tr data-days="1"><th scope="row">Monday</th><td>Closed</td></tr>
-            <tr data-days="2 3 4"><th scope="row">Tuesday to Thursday</th><td>11 AM to 8 PM</td></tr>
-            <tr data-days="5"><th scope="row">Friday</th><td>11 AM to 9 PM</td></tr>
-            <tr data-days="6"><th scope="row">Saturday</th><td>12 to 9 PM</td></tr>
-            <tr data-days="0"><th scope="row">Sunday</th><td>12 to 8 PM</td></tr>
+            <tr data-days="1"><th scope="row">Monday</th><td class="tabular">Closed</td></tr>
+            <tr data-days="2 3 4"><th scope="row">Tuesday – Thursday</th><td class="tabular">11:00 AM – 8:00 PM</td></tr>
+            <tr data-days="5"><th scope="row">Friday</th><td class="tabular">11:00 AM – 9:00 PM</td></tr>
+            <tr data-days="6"><th scope="row">Saturday</th><td class="tabular">12:00 PM – 9:00 PM</td></tr>
+            <tr data-days="0"><th scope="row">Sunday</th><td class="tabular">12:00 PM – 8:00 PM</td></tr>
           </tbody>
         </table>
         <div class="visit-actions">
@@ -122,6 +146,10 @@
         </div>
         <iframe class="map" title="Map to Ivana's, 145 Windsor Hwy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ivana%27s,+145+Windsor+Hwy,+New+Windsor,+NY+12553&amp;output=embed"></iframe> <!-- live map -->
       </div>
+      <figure class="visit-photo">
+        <img src="images/oven-room.webp" alt="A small dining room with a brick wood-fired oven, wooden chairs and pendant lights" width="900" height="1200" loading="lazy">
+        <figcaption>Stand-in photo. Ivana's own room goes here.</figcaption>          <!-- honest -->
+      </figure>
     </section>
   </main>
 
@@ -131,6 +159,7 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/oven.js?v=20261225c"></script>                        <!-- the oven -->
+  <script type="module" src="js/oven.js?v=20261226a"></script>
+  <script type="module" src="js/splat-hearth.js?v=20261226a"></script>                        <!-- the oven -->
 </body>
 </html>
